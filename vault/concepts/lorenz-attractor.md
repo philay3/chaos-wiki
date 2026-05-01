@@ -1,25 +1,40 @@
 # Lorenz Attractor
 
-The **Lorenz attractor** is the set of states in three-dimensional phase space onto which the trajectories of the [[Lorenz Equations]] converge for the canonical parameter values σ = 10, ρ = 28, β = 8/3. It has a characteristic two-lobed butterfly shape and is the most famous and most studied example of a [[Strange Attractor]]. [^03-lorenz-equations.md] [^04-strange-attractors.md]
+The Lorenz attractor is the [[Strange Attractor|strange attractor]] traced by trajectories of the [[Lorenz System]] in three-dimensional phase space — a bounded, aperiodic, butterfly-shaped geometric object with a fractal [[Fractal Dimension|Hausdorff dimension]] of approximately 2.06.[^04-strange-attractors] It is the defining visual signature of deterministic chaos and the most studied example of complex behavior arising from simple equations.
 
-## Geometric Structure
+## History
 
-A trajectory on the Lorenz attractor spirals around one of the two lobes for a varying number of revolutions, then jumps unpredictably to the other lobe, spirals there, jumps back, and so on — forever. No trajectory ever crosses itself, and none ever repeats. The attractor itself has a Hausdorff dimension of approximately **2.06**, putting it geometrically between a surface and a volume — a hallmark of fractal structure. [^04-strange-attractors.md]
+In 1963, [[Edward Lorenz]] published "Deterministic Nonperiodic Flow," in which he showed that a three-equation model of atmospheric convection produced trajectories that were bounded but never periodic.[^01-lorenz-1963-paper] Plotted in phase space, these trajectories traced the now-iconic two-lobed figure. The attractor went largely unrecognized outside meteorology until mathematicians rediscovered it in the 1970s. The term "strange attractor" itself was coined by David Ruelle and Floris Takens in 1971.[^04-strange-attractors]
 
-The attractor is contained within a bounded region of phase space (trajectories cannot escape to infinity), and a wide basin of starting conditions is drawn onto it. Together with [[Sensitive Dependence on Initial Conditions]], these properties make it the canonical geometric face of [[Deterministic Chaos]].
+## Mathematical Definition
 
-## How It Arises
+The attractor is the long-run limit set of the [[Lorenz System|Lorenz equations]]:[^03-lorenz-equations]
 
-The two "wings" of the attractor are organized around the two unstable fixed points C+ and C− of the Lorenz system, which represent steady clockwise and counter-clockwise convective rolls. For ρ greater than approximately 24.74, both fixed points have lost their stability via a subcritical Hopf [[Bifurcation]], and trajectories are repelled outward from each one — but, because the system is dissipative as a whole, they cannot escape. The result is endless wandering between the two unstable equilibria, producing the attractor's two-lobed structure. [^03-lorenz-equations.md]
+```
+dx/dt = σ(y − x)
+dy/dt = x(ρ − z) − y
+dz/dt = xy − βz
+```
 
-## Why It Matters
+At the canonical parameters σ = 10, ρ = 28, β = 8/3, the system possesses three unstable fixed points. Trajectories spiral around one lobe, then switch unpredictably to the other, indefinitely — never crossing themselves and never repeating.[^04-strange-attractors] The attractor emerges when ρ exceeds approximately 24.74, the point of a subcritical Hopf [[Bifurcation]].[^06-bifurcations-routes-to-chaos]
 
-Before Lorenz, attractors of dynamical systems were assumed to be fixed points, periodic orbits, or quasi-periodic tori — all geometrically simple objects. The Lorenz attractor was one of the first concrete examples of a geometrically wild attractor, and its discovery was a major impetus for the development of fractal geometry and the modern theory of nonlinear dynamics. The image of the butterfly-shaped attractor itself has become an icon of chaos theory, often invoked alongside the [[Butterfly Effect]] — though the wing resemblance and the wing-flap metaphor are independent coincidences. [^02-butterfly-effect.md]
+## Key Properties
+
+The Lorenz attractor exhibits all hallmarks of a strange attractor:[^04-strange-attractors]
+
+- **Bounded**: trajectories remain in a finite region of phase space.
+- **Aperiodic**: no trajectory ever exactly repeats.
+- **Fractal**: its Hausdorff dimension of ≈ 2.06 is non-integer — neither a surface nor a volume.
+- **Sensitive to initial conditions**: nearby trajectories diverge exponentially, quantified by a largest [[Lyapunov Exponent]] of approximately 0.906.[^05-sensitive-dependence] This is the geometric basis of the [[Butterfly Effect]].
+
+## Significance
+
+The Lorenz attractor demonstrated for the first time that a continuous, fully deterministic, three-dimensional system could generate sustained chaos.[^01-lorenz-1963-paper] It connected dynamical systems theory, fractal geometry, and [[Sensitive Dependence on Initial Conditions]] in a single concrete object. In meteorology, it established a fundamental [[Predictability Horizon]] for weather forecasting — not a limitation of technology, but of mathematics.[^05-sensitive-dependence] It remains the canonical pedagogical example in nonlinear dynamics.
 
 ## See Also
 
-- [[Lorenz Equations]]
 - [[Strange Attractor]]
-- [[Edward Lorenz]]
-- [[Deterministic Chaos]]
+- [[Lorenz System]]
+- [[Butterfly Effect]]
 - [[Sensitive Dependence on Initial Conditions]]
+- [[Lyapunov Exponent]]

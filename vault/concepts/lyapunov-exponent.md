@@ -1,63 +1,38 @@
 # Lyapunov Exponent
 
-A **Lyapunov exponent** is a quantitative measure of the average exponential rate at which infinitesimally close trajectories of a dynamical system separate or converge over time. The largest Lyapunov exponent of a system is the standard rigorous indicator of chaos: a positive value means the system has [[Sensitive Dependence on Initial Conditions]] and is therefore chaotic. [^05-sensitive-dependence.md]
+A **Lyapunov exponent** is a quantitative measure of the average rate at which nearby trajectories in a dynamical system diverge or converge exponentially over time. A system with a positive largest Lyapunov exponent exhibits [[Sensitive Dependence on Initial Conditions]] and is classified as chaotic; a zero or negative value indicates non-chaotic behavior. The full spectrum of Lyapunov exponents characterizes how a small volume in phase space stretches and contracts along different directions.[^05-sensitive-dependence]
 
-## Definition
+## Mathematical Definition
 
-For two trajectories starting an infinitesimal distance δ(0) apart, the largest Lyapunov exponent λ is defined by the long-time average separation:
+For two trajectories separated by an infinitesimal distance δ(0) at time zero, the separation evolves approximately as:
 
 ```
 |δ(t)| ≈ |δ(0)| · e^(λt)
 ```
 
-More precisely:
+where λ is the largest Lyapunov exponent. If λ > 0, the separation grows exponentially and the system is chaotic. If λ ≤ 0, trajectories do not diverge in this exponential sense.[^05-sensitive-dependence]
 
-```
-λ = lim_{t→∞} (1/t) · ln(|δ(t)| / |δ(0)|)
-```
+## Connection to the Lorenz System
 
-where the limit is taken with δ(0) → 0 first.
+For the [[Lorenz System]] at its canonical parameters (σ = 10, ρ = 28, β = 8/3), the largest Lyapunov exponent is approximately **0.906** per unit time.[^02-butterfly-effect] This means an initial measurement error of 10⁻⁶ grows to order 1 in roughly 15 time units, placing a hard upper bound on useful prediction regardless of model quality. This limit is formalized as the [[Predictability Horizon]].[^05-sensitive-dependence] The positive exponent confirms that the [[Lorenz Attractor]] is a [[Strange Attractor]] — bounded, aperiodic, and geometrically fractal.[^04-strange-attractors]
 
-A continuous-time *n*-dimensional system has *n* Lyapunov exponents (the **Lyapunov spectrum**), one for each principal direction in phase space. The largest of these governs the leading-order rate of separation and is the one that determines chaos. [^05-sensitive-dependence.md]
+## Role in Identifying Chaos
 
-## Interpretation
+A positive largest Lyapunov exponent is the standard operational criterion for chaos. It is more directly measurable than topological conditions such as density of periodic orbits, making it the preferred diagnostic in both numerical experiments and empirical data analysis. Lyapunov exponents can be estimated from time-series data, and this technique has been applied in fields ranging from cardiology to finance.[^07-applications-of-chaos]
 
-- λ > 0: nearby trajectories diverge exponentially → chaos
-- λ = 0: marginal — typical of conservative or quasi-periodic motion
-- λ < 0: nearby trajectories converge → attracting fixed point or stable cycle
+## Significance
 
-For dissipative systems, the **sum** of all Lyapunov exponents must be negative (volumes contract), so a chaotic dissipative system in three dimensions must have one positive, one zero, and one negative exponent — exactly the pattern observed in the [[Lorenz Equations]].
-
-## Lorenz System
-
-For the [[Lorenz Equations]] at the canonical parameters (σ = 10, ρ = 28, β = 8/3), the Lyapunov spectrum is approximately:
-
-```
-λ₁ ≈ +0.906
-λ₂ ≈  0.000
-λ₃ ≈ −14.572
-```
-
-The positive value confirms chaos. The zero exponent corresponds to the direction along the trajectory itself (motion neither stretches nor contracts in the flow direction). The strongly negative exponent reflects the dissipation of the system and the attraction of trajectories onto the [[Lorenz Attractor]]. [^05-sensitive-dependence.md]
-
-## The Predictability Horizon
-
-The largest Lyapunov exponent sets a fundamental limit on prediction. If your initial state is known to within an error ε₀, and you can tolerate an error of ε_max, then the time before your prediction becomes useless is approximately:
-
-```
-T_pred ≈ (1/λ) · ln(ε_max / ε₀)
-```
-
-The logarithmic dependence on ε₀ is the harsh fact behind the [[Butterfly Effect]]: even an enormous improvement in measurement precision buys only a modest extension of the predictability horizon. [^05-sensitive-dependence.md] [^07-applications-of-chaos.md]
-
-## Estimation From Data
-
-The Lyapunov exponent can be estimated from a measured time series even when the underlying equations are unknown — using methods such as the Wolf algorithm or the Rosenstein method. This makes Lyapunov exponents one of the few quantitative tools that can detect chaos in real-world experimental data, and they are widely used in fields from cardiology to econometrics. [^07-applications-of-chaos.md]
+The Lyapunov exponent gives [[Edward Lorenz]]'s intuition about the [[Butterfly Effect]] its precise mathematical form: it is the rate at which ignorance of initial conditions spreads through the system. It also connects to the geometry of [[Strange Attractor]]s — a positive exponent forces trajectories to fold back on themselves, generating the fractal layering that defines strange attractors and their non-integer [[Fractal Dimension]].[^04-strange-attractors]
 
 ## See Also
 
 - [[Sensitive Dependence on Initial Conditions]]
-- [[Deterministic Chaos]]
 - [[Butterfly Effect]]
-- [[Lorenz Attractor]]
 - [[Strange Attractor]]
+- [[Predictability Horizon]]
+- [[Lorenz System]]
+
+[^05-sensitive-dependence]: 05-sensitive-dependence.md
+[^02-butterfly-effect]: 02-butterfly-effect.md
+[^04-strange-attractors]: 04-strange-attractors.md
+[^07-applications-of-chaos]: 07-applications-of-chaos.md

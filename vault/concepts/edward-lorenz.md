@@ -1,29 +1,32 @@
 # Edward Lorenz
 
-Edward Norton Lorenz (1917–2008) was an American mathematician and meteorologist whose work on a simplified model of atmospheric convection laid the foundation of modern chaos theory. Working at MIT in the early 1960s, he was the first to recognize and clearly articulate the property now known as [[Sensitive Dependence on Initial Conditions]], and he coined the metaphor that became famous as the [[Butterfly Effect]].
-
-## Background
-
-Trained originally as a mathematician, Lorenz turned to meteorology during World War II and spent the remainder of his career at the Massachusetts Institute of Technology. In the early 1960s he was investigating numerical weather prediction using one of the first generations of digital computers — work that, almost incidentally, produced one of the most influential discoveries of 20th-century mathematics. [^01-lorenz-1963-paper.md]
+Edward Norton Lorenz (1917–2008) was an American mathematician and meteorologist at MIT whose 1963 paper "Deterministic Nonperiodic Flow" established the mathematical foundations of modern chaos theory and whose later work introduced the [[Butterfly Effect]] metaphor to science and popular culture.[^01-lorenz-1963-paper]
 
 ## The 1963 Discovery
 
-While running simulations of a drastically simplified convection model — a system of three coupled ordinary differential equations now called the [[Lorenz Equations]] — Lorenz restarted a run from intermediate values that had been rounded to three decimal places. He expected the new trajectory to closely match the original, but instead it diverged completely after a short period of agreement. He correctly inferred that this was not a bug but a fundamental property of the system: tiny differences in initial conditions were being amplified by the dynamics. [^01-lorenz-1963-paper.md]
+Working on a simplified model of [[Rayleigh–Bénard Convection]], Lorenz reduced the governing fluid equations to three coupled ordinary differential equations — the [[Lorenz System]] — with variables representing convective overturning and temperature variation. The canonical parameters (σ = 10, ρ = 28, β = 8/3) produce trajectories that are bounded but never periodic, tracing the now-iconic [[Lorenz Attractor]] in phase space.[^03-lorenz-equations]
 
-He published the result in 1963 as *Deterministic Nonperiodic Flow*, a paper that would later be recognized as the founding document of [[Deterministic Chaos]]. The trajectory of the model traced out what is now called the [[Lorenz Attractor]], the canonical example of a [[Strange Attractor]].
+The pivotal insight came when Lorenz re-ran a simulation using printout values rounded to three decimal places rather than the computer's six. The two runs agreed briefly, then diverged completely. This demonstrated [[Sensitive Dependence on Initial Conditions]]: infinitesimal differences in starting state are amplified exponentially, quantified by a positive [[Lyapunov Exponent]] (≈ 0.906 for the standard Lorenz parameters).[^05-sensitive-dependence] The result dissolved the assumption that determinism guaranteed predictability and defined a hard [[Predictability Horizon]] for weather forecasting — Lorenz argued detailed forecasts beyond roughly two weeks are fundamentally impossible.[^01-lorenz-1963-paper]
 
-## The Butterfly Metaphor
+## The Butterfly Effect
 
-In 1972 Lorenz gave a talk titled *"Predictability: Does the Flap of a Butterfly's Wings in Brazil Set Off a Tornado in Texas?"* The phrasing was suggested by colleague Philip Merilees and stuck. The image now permeates popular culture, although the underlying scientific claim — about predictability rather than literal causation — is often misunderstood. [^02-butterfly-effect.md]
+In a 1972 address to the American Association for the Advancement of Science, Lorenz gave a talk titled *"Predictability: Does the Flap of a Butterfly's Wings in Brazil Set Off a Tornado in Texas?"* — a title supplied by meteorologist Philip Merilees. This introduced the [[Butterfly Effect]] as a public metaphor for sensitive dependence. Lorenz's earliest writings had used a seagull rather than a butterfly; the butterfly title partly echoed the wing-shaped [[Strange Attractor]] his equations produced.[^02-butterfly-effect]
 
 ## Significance
 
-Lorenz's contribution was to demonstrate, with a concrete and minimal example, that a fully deterministic system can exhibit aperiodic, unpredictable behavior. This dissolved the long-standing assumption that determinism implies predictability and opened up the entire field of nonlinear dynamics as a science of qualitative behavior rather than exact solutions.
+Lorenz's work showed that a fully deterministic system of only three equations with no randomness could generate behavior indistinguishable from noise in practice. The [[Lorenz Attractor]] — a [[Strange Attractor]] with a [[Fractal Dimension]] of approximately 2.06 — became the canonical geometric illustration of chaos.[^04-strange-attractors] His paper went largely unnoticed in the meteorology literature for a decade before mathematicians rediscovered it in the 1970s, after which it reshaped nonlinear dynamics, fluid mechanics, and ensemble weather forecasting.[^07-applications-of-chaos]
 
 ## See Also
 
-- [[Lorenz Equations]]
+- [[Lorenz System]]
 - [[Lorenz Attractor]]
 - [[Butterfly Effect]]
 - [[Sensitive Dependence on Initial Conditions]]
-- [[Deterministic Chaos]]
+- [[Strange Attractor]]
+
+[^01-lorenz-1963-paper]: 01-lorenz-1963-paper.md
+[^02-butterfly-effect]: 02-butterfly-effect.md
+[^03-lorenz-equations]: 03-lorenz-equations.md
+[^04-strange-attractors]: 04-strange-attractors.md
+[^05-sensitive-dependence]: 05-sensitive-dependence.md
+[^07-applications-of-chaos]: 07-applications-of-chaos.md

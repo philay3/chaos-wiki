@@ -2,7 +2,7 @@
 
 ## Summary
 
-Surveys the main bifurcation types (saddle-node, pitchfork, Hopf, period-doubling) and the canonical routes by which a dynamical system transitions from regular to chaotic behavior. The period-doubling cascade in the logistic map is presented in depth, including the universal Feigenbaum constant δ ≈ 4.6692. Other routes — quasi-periodic (Ruelle–Takens–Newhouse), intermittency, and crisis — are also covered. Useful for any article on the structure of the transition to chaos, the logistic map, Feigenbaum's universality, or the qualitative parameter dependence of the Lorenz system.
+This source explains how chaos arises in dynamical systems through bifurcations — qualitative changes in system behavior as a parameter is smoothly varied. It covers key bifurcation types including saddle-node, pitchfork, Hopf, and period-doubling, with specific reference to the Lorenz system's pitchfork bifurcation at ρ = 1 and subcritical Hopf bifurcation at ρ ≈ 24.74. The primary focus is the period-doubling route to chaos, illustrated through the logistic map (x_{n+1} = r · x_n · (1 − x_n)), culminating in the first Feigenbaum constant (δ ≈ 4.6692...) discovered by Mitchell Feigenbaum in 1975, which reveals a universal structure shared across unrelated physical systems. Additional routes to chaos — quasi-periodic (Ruelle–Takens–Newhouse), intermittency, and crisis — are also surveyed. This source is most useful for wiki sections on how chaos emerges from orderly behavior, the mathematical universality underlying chaotic transitions, and the specific bifurcation history of the Lorenz system.
 
 ## Original Content
 

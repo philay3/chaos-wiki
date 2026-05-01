@@ -1,36 +1,30 @@
 # Bifurcation
 
-A **bifurcation** is a qualitative change in the long-term behavior of a dynamical system as one of its parameters is smoothly varied. At a bifurcation point, fixed points may appear or disappear, change stability, or give birth to new periodic orbits. Studying which bifurcations a system undergoes is the standard route to understanding how regular behavior gives way to [[Deterministic Chaos]]. [^06-bifurcations-routes-to-chaos.md]
+A **bifurcation** is a qualitative change in the long-term behavior of a dynamical system that occurs as a parameter is smoothly varied. At a bifurcation point, the number or stability of fixed points, periodic orbits, or other invariant structures changes discontinuously, even though the parameter itself changes continuously. Bifurcations are the primary framework for understanding how orderly behavior transitions into chaos.[^06-bifurcations-routes-to-chaos]
 
-## Common Local Bifurcation Types
+## Types of Bifurcations
 
-- **Saddle-node (fold) bifurcation** — a stable and an unstable fixed point collide and annihilate as a parameter is varied.
-- **Pitchfork bifurcation** — a single stable fixed point splits into two stable points and one unstable point (or vice versa). The [[Lorenz Equations]] undergo a pitchfork bifurcation at ρ = 1, where the stationary "no convection" state gives way to two steady convective rolls.
-- **Hopf bifurcation** — a fixed point loses stability and a small-amplitude limit cycle is born around it. The Lorenz system undergoes a *subcritical* Hopf bifurcation at ρ ≈ 24.74; beyond this, the trajectories settle onto the [[Lorenz Attractor]].
-- **Period-doubling bifurcation** — a stable periodic orbit of period T loses stability and is replaced by a stable orbit of period 2T.
+Four bifurcation types appear most frequently in the study of nonlinear systems:[^06-bifurcations-routes-to-chaos]
 
-## Period-Doubling Cascade
+- **Saddle-node (fold)**: a stable and an unstable fixed point collide and mutually annihilate as a parameter crosses a threshold.
+- **Pitchfork**: a single stable fixed point loses stability and splits into two stable fixed points flanking one unstable point. The [[Lorenz System]] undergoes a pitchfork bifurcation at ρ = 1, at which point two new fixed points C+ and C− are born, representing steady convective rolls.[^03-lorenz-equations]
+- **Hopf**: a fixed point loses stability and a limit cycle emerges around it. In the [[Lorenz System]], a subcritical Hopf bifurcation occurs near ρ ≈ 24.74, beyond which trajectories settle onto the chaotic [[Lorenz Attractor]].[^03-lorenz-equations]
+- **Period-doubling**: a stable periodic orbit of period T becomes unstable and is replaced by a stable orbit of period 2T.
 
-A repeated sequence of period-doubling bifurcations is the most famous and best-understood [[Period-Doubling Cascade|route to chaos]]. As a parameter is increased, the system goes through orbits of period 2, 4, 8, 16, …, with the parameter intervals between successive doublings shrinking geometrically. The cascade accumulates at a finite parameter value, beyond which the system is chaotic.
+## Period-Doubling Cascade and Routes to Chaos
 
-The geometric ratio of these intervals approaches a universal constant — the first [[Feigenbaum Constants|Feigenbaum constant]] δ ≈ 4.6692 — which appears in unrelated physical systems (convecting fluids, electronic circuits, biological oscillators) showing the same cascade. [^06-bifurcations-routes-to-chaos.md]
+Repeated period-doubling bifurcations form a cascade — period 2, 4, 8, 16, … — that accumulates at a finite parameter value, beyond which chaos begins. This sequence was first characterized in the [[Logistic Map]] and leads to the [[Period-Doubling Route to Chaos]]. The ratio of successive bifurcation intervals converges to the [[Feigenbaum Constant]] (δ ≈ 4.6692…), a universal number that appears across physically unrelated systems.[^06-bifurcations-routes-to-chaos]
 
-## Other Routes to Chaos
-
-The period-doubling cascade is not the only path. Three other classical routes are well-documented:
-
-- **Quasi-periodic (Ruelle–Takens–Newhouse)** — successive Hopf bifurcations create motion on a torus, which becomes a [[Strange Attractor]] after only a small number of bifurcations. This was the route Ruelle and Takens proposed for the onset of fluid turbulence.
-- **Intermittency** — long stretches of nearly periodic behavior interrupted by erratic chaotic bursts; the bursts become more frequent as the parameter is tuned.
-- **Crisis** — a sudden discontinuous change in a chaotic attractor — its size jumps, or it collides with an unstable orbit and ceases to exist. [^06-bifurcations-routes-to-chaos.md]
+Other routes to chaos include the quasi-periodic (Ruelle–Takens–Newhouse) route, intermittency, and crisis bifurcations, in which a chaotic attractor collides with an unstable orbit and changes discontinuously in size or disappears.[^06-bifurcations-routes-to-chaos]
 
 ## Significance
 
-Bifurcation theory gives chaos its predictive structure. Even though individual chaotic trajectories are unpredictable in detail, the qualitative *transitions* between regimes — fixed point → cycle → torus → chaos — follow a small number of universal patterns. This is what makes chaos a science rather than a list of special cases: knowing the bifurcation type lets you predict the qualitative behavior of an entire family of systems without solving any of them in closed form.
+Bifurcation analysis provides chaos theory with predictive structure. While individual trajectories on a [[Strange Attractor]] are rendered unpredictable by [[Sensitive Dependence on Initial Conditions]], the *transitions* between dynamical regimes are orderly and, in many cases, universal. Knowing a system's bifurcation type allows qualitative predictions about an entire class of systems without solving any particular one in detail.[^06-bifurcations-routes-to-chaos]
 
 ## See Also
 
-- [[Period-Doubling Cascade]]
-- [[Feigenbaum Constants]]
-- [[Lorenz Equations]]
+- [[Period-Doubling Route to Chaos]]
+- [[Lorenz System]]
+- [[Feigenbaum Constant]]
+- [[Logistic Map]]
 - [[Strange Attractor]]
-- [[Deterministic Chaos]]

@@ -1,52 +1,38 @@
 # Logistic Map
 
-The **logistic map** is a one-dimensional iterated map of the unit interval, defined by:
+The logistic map is a one-dimensional discrete dynamical system defined by the recurrence relation x_{n+1} = r · x_n · (1 − x_n), where x_n ∈ [0, 1] represents a normalized population (or state) at time step n and r is a control parameter. Despite its algebraic simplicity, the map displays the full spectrum of dynamical behavior — stable fixed points, periodic orbits, and deterministic chaos — making it the canonical pedagogical entry point into chaos theory. [^06-bifurcations-routes-to-chaos]
 
-```
-x_{n+1} = r · x_n · (1 − x_n)
-```
+## Mathematical Definition
 
-with parameter r typically taken between 0 and 4. Despite its extreme simplicity — a single quadratic, a single parameter — it is the canonical pedagogical example of how complex chaotic behavior can arise from very simple deterministic rules. It is also the system in which the [[Period-Doubling Cascade]] and the universal [[Feigenbaum Constants]] were first studied in detail. [^06-bifurcations-routes-to-chaos.md]
+The map iterates a single quadratic rule on the unit interval. The parameter r typically ranges from 0 to 4; outside this range, iterates escape [0, 1]. The term (1 − x_n) introduces a nonlinear "saturation" that prevents unbounded growth, analogous to resource limits in population models.
 
-## Origin
+## Dynamics and the Period-Doubling Route to Chaos
 
-The map was popularized as a simple model of population growth: x_n is the population in generation n, scaled to lie between 0 and 1, and r controls the per-capita growth rate. The term `r·x_n` produces growth, and the term `(1 − x_n)` produces a saturation effect when the population gets large. The biologist Robert May championed the map in a hugely influential 1976 *Nature* article ("Simple mathematical models with very complicated dynamics") that brought chaotic behavior in iterated maps to wide attention.
+As r increases, the long-term behavior changes through a sequence of [[Bifurcation]]s:[^06-bifurcations-routes-to-chaos]
 
-## Behavior as r Varies
+- **r < 3**: a stable fixed point attracts all orbits.
+- **r ≈ 3.0**: the fixed point loses stability; a period-2 orbit is born.
+- **r ≈ 3.449**: a period-4 orbit replaces the period-2 orbit.
+- Successive period-doublings — 8, 16, 32, … — accumulate at r ≈ 3.5699, beyond which chaotic behavior emerges.
 
-The logistic map walks through nearly every kind of long-term behavior a 1D system can have, just by tuning a single parameter:
+This [[Period-Doubling Route to Chaos]] is governed by the [[Feigenbaum Constant]] δ ≈ 4.6692, the universal ratio by which successive bifurcation intervals shrink. The same constant appears in unrelated physical systems, demonstrating deep mathematical universality. [^06-bifurcations-routes-to-chaos]
 
-| Parameter range | Behavior |
-|---|---|
-| 0 < r < 1 | x → 0 (extinction) |
-| 1 < r < 3 | stable fixed point at x = 1 − 1/r |
-| 3 ≤ r < 3.4495… | stable period-2 orbit |
-| 3.4495… ≤ r < 3.5441… | period-4 |
-| 3.5441… ≤ r < 3.5644… | period-8 |
-| … | period-16, 32, 64, … |
-| r ≥ 3.5699… | chaotic regime, interrupted by periodic windows |
-| r = 4 | fully chaotic, ergodic on [0, 1] |
+## Chaos and Sensitive Dependence
 
-The cascade of [[Bifurcation]]s leading up to r ≈ 3.5699 is the [[Period-Doubling Cascade]], with successive bifurcation intervals shrinking by the [[Feigenbaum Constants|Feigenbaum constant]] δ ≈ 4.6692. [^06-bifurcations-routes-to-chaos.md]
+In the chaotic regime, the map exhibits [[Sensitive Dependence on Initial Conditions]]: two starting values separated by an arbitrarily small amount diverge exponentially with each iteration. This divergence is quantified by a positive [[Lyapunov Exponent]]. [^05-sensitive-dependence] The trajectory is bounded but aperiodic — properties shared with [[Strange Attractor]]s in higher-dimensional systems such as the [[Lorenz System]].
 
-## Periodic Windows in the Chaotic Regime
+## Applications
 
-Above the accumulation point, the chaotic regime is not uniform — it contains "windows" of regular behavior. The most prominent is a wide period-3 window starting near r ≈ 3.828, which opens via a saddle-node [[Bifurcation]] and immediately starts its own period-doubling cascade (period 3 → 6 → 12 → …) governed by the same Feigenbaum constants. The presence of a period-3 orbit, by Sharkovsky's theorem, implies orbits of every other period exist somewhere in the system — a result sometimes loosely summarized as "period three implies chaos."
+The logistic map arises naturally in population dynamics, where r represents a growth rate. Laboratory studies of insect and microbial populations have recorded period-doubling and chaotic fluctuations consistent with the map's predictions. [^07-applications-of-chaos] It also serves as a simple testbed for numerical methods and for introducing concepts such as the [[Predictability Horizon]] and [[Fractal Dimension]] of chaotic invariant sets.
 
-## Why It Matters
+## Significance
 
-The logistic map is important out of all proportion to its simplicity. It demonstrates that:
-
-- [[Deterministic Chaos]] does not require many degrees of freedom — one is enough.
-- The route to chaos has universal structure (the [[Feigenbaum Constants]]).
-- Even iterated maps far simpler than continuous flows like the [[Lorenz Equations]] can capture the qualitative essence of chaos.
-
-For these reasons it is the system most often used to introduce chaos in textbooks and lectures, and the system in which the deepest theoretical results — universality, renormalization, symbolic dynamics — were first proved. [^06-bifurcations-routes-to-chaos.md]
+The logistic map demonstrated that chaos does not require many equations or continuous time — a single quadratic iteration suffices. Together with the work of [[Edward Lorenz]] on continuous flows, it established that determinism and unpredictability coexist in the simplest of mathematical objects. [^06-bifurcations-routes-to-chaos]
 
 ## See Also
 
-- [[Period-Doubling Cascade]]
-- [[Feigenbaum Constants]]
+- [[Period-Doubling Route to Chaos]]
+- [[Feigenbaum Constant]]
 - [[Bifurcation]]
-- [[Deterministic Chaos]]
 - [[Sensitive Dependence on Initial Conditions]]
+- [[Lorenz System]]

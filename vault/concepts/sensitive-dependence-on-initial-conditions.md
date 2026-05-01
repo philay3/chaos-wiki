@@ -1,37 +1,40 @@
 # Sensitive Dependence on Initial Conditions
 
-**Sensitive dependence on initial conditions** (SDIC) is the defining technical property of a chaotic dynamical system: arbitrarily small differences in starting state are amplified by the dynamics until, after enough time, the two trajectories have diverged completely. SDIC is the formal content behind the popular [[Butterfly Effect]] metaphor and was first identified clearly by [[Edward Lorenz]] in his 1963 study of the [[Lorenz Equations]]. [^01-lorenz-1963-paper.md] [^05-sensitive-dependence.md]
+Sensitive dependence on initial conditions (SDIC) is the defining property of chaotic dynamical systems whereby arbitrarily small differences between two initial states are amplified exponentially over time until the resulting trajectories become completely uncorrelated. It is the technical foundation of the [[Butterfly Effect]] and the primary reason long-range prediction fails in systems such as the atmosphere, even when the governing equations are fully known and deterministic.[^05-sensitive-dependence]
 
-## Formal Definition
+## History
 
-A dynamical system on a metric space has SDIC if there exists δ > 0 such that, for any initial state x and any neighborhood U of x, some y ∈ U eventually evolves to a distance greater than δ from the trajectory of x. In words: no matter how close you start two systems together, you can wait long enough for them to be observably different. [^05-sensitive-dependence.md]
+The phenomenon was discovered operationally by [[Edward Lorenz]] in 1963 while re-running a simulation of atmospheric convection. Using rounded values from a printout — differing from the stored values by roughly one part in a thousand — he found that the two trajectories agreed briefly, then diverged completely. This accident revealed that determinism does not imply predictability, and it became the seed of modern chaos theory.[^01-lorenz-1963-paper]
 
-## Quantitative Measure: Lyapunov Exponents
+## Mathematical Definition
 
-The standard quantitative measure of SDIC is the [[Lyapunov Exponent]]. Roughly, the largest Lyapunov exponent λ describes the average exponential rate of separation of nearby trajectories:
+A dynamical system has sensitive dependence on initial conditions if there exists some δ > 0 such that, for any initial state *x* and any arbitrarily small neighborhood of *x*, there exists a nearby point *y* and a time *t* at which the separation between the two trajectories exceeds δ.[^05-sensitive-dependence]
+
+The rate of divergence is quantified by the [[Lyapunov Exponent]]. For trajectories with initial separation δ(0), the separation grows as:
 
 ```
 |δ(t)| ≈ |δ(0)| · e^(λt)
 ```
 
-If λ > 0, the system is chaotic; if λ ≤ 0, it is not. For the Lorenz system at the canonical parameters σ = 10, ρ = 28, β = 8/3, the largest Lyapunov exponent is approximately **0.906** in inverse time units. [^05-sensitive-dependence.md]
+A positive largest Lyapunov exponent (λ > 0) confirms chaos. For the [[Lorenz System]] at canonical parameters, λ ≈ 0.906, meaning an initial error of 10⁻⁶ grows to order 1 in roughly 15 time units.[^05-sensitive-dependence][^02-butterfly-effect]
 
-## The Predictability Horizon
+## Predictability Horizon
 
-A direct practical consequence of SDIC is a hard limit on prediction. Because errors grow exponentially, halving the precision of an initial measurement only buys a fixed additional amount of predictable time — log(2)/λ. This is why Lorenz argued that no amount of investment in measurement or computation can extend detailed weather forecasts much beyond about two weeks: the atmosphere has a Lyapunov time of order days. [^05-sensitive-dependence.md] [^07-applications-of-chaos.md]
+SDIC imposes a hard [[Predictability Horizon]] on any chaotic system. Because errors grow exponentially, halving measurement precision buys only log(2)/λ additional time before forecasts become useless — not double the forecast window. Lorenz used this to argue that detailed weather prediction beyond approximately two weeks is fundamentally impossible regardless of model quality.[^05-sensitive-dependence]
 
-## SDIC vs. Chaos
+## SDIC and Chaos
 
-SDIC is necessary for chaos but not sufficient on its own. Robert Devaney's influential definition of chaos requires three properties together: SDIC, topological mixing, and density of periodic orbits within the chaotic set. In everyday usage, however, SDIC is the property most often invoked when a system is called "chaotic," because it is the property most directly observed in numerical experiments and time series. [^05-sensitive-dependence.md]
-
-## Common Misconceptions
-
-SDIC does not imply randomness. The dynamics are fully deterministic — the same initial condition produces the same trajectory every time. SDIC also does not mean the system can do anything; chaotic trajectories remain bounded to their attractor (such as the [[Lorenz Attractor]]) and respect any conservation laws of the system. Chaos is *constrained* unpredictability. [^02-butterfly-effect.md]
+SDIC is necessary but not sufficient for chaos in the strict mathematical sense. Devaney's definition of chaos additionally requires topological mixing and a dense set of periodic orbits. In practice, however, SDIC — evidenced by a positive [[Lyapunov Exponent]] — is the property most directly measured and most commonly invoked.[^05-sensitive-dependence] Geometrically, SDIC is inseparable from the [[Strange Attractor]]: bounded, aperiodic motion forces trajectories to fold back repeatedly, producing the fractal layering visible in objects like the [[Lorenz Attractor]].[^04-strange-attractors]
 
 ## See Also
 
 - [[Butterfly Effect]]
 - [[Lyapunov Exponent]]
-- [[Deterministic Chaos]]
-- [[Lorenz Attractor]]
+- [[Lorenz System]]
+- [[Predictability Horizon]]
 - [[Strange Attractor]]
+
+[^01-lorenz-1963-paper]: 01-lorenz-1963-paper.md
+[^02-butterfly-effect]: 02-butterfly-effect.md
+[^04-strange-attractors]: 04-strange-attractors.md
+[^05-sensitive-dependence]: 05-sensitive-dependence.md
