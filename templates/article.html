@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} — chaos-wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ── Sidebar ────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <header class="masthead">
+        <a href="/" class="masthead__title">
+          <span class="masthead__icon">∞</span>
+          <span>chaos&#8209;wiki</span>
+        </a>
+        <p class="masthead__subtitle">A knowledge base on chaos theory<br>and the Lorenz system</p>
+      </header>
+
+      <nav class="nav">
+        <div class="nav__section">
+          <h2 class="nav__heading"><span class="nav__num">I</span> Concepts</h2>
+          <ul>
+          {% for c in sidebar.concepts %}
+            <li>
+              <a href="/c/{{ c.slug }}"
+                 class="nav__link {% if section == 'concepts' and slug == c.slug %}nav__link--active{% endif %}">
+                {{ c.title }}
+              </a>
+            </li>
+          {% endfor %}
+          </ul>
+        </div>
+
+        <div class="nav__section">
+          <h2 class="nav__heading"><span class="nav__num">II</span> Sources</h2>
+          <ul>
+          {% for s in sidebar.sources %}
+            <li>
+              <a href="/s/{{ s.slug }}"
+                 class="nav__link nav__link--source {% if section == 'sources' and slug == s.slug %}nav__link--active{% endif %}">
+                {{ s.filename }}
+              </a>
+            </li>
+          {% endfor %}
+          </ul>
+        </div>
+
+        <div class="nav__section" id="qa-section">
+          <h2 class="nav__heading"><span class="nav__num">III</span> Q&amp;A</h2>
+          <ul id="qa-list">
+          {% for q in sidebar.qa %}
+            <li>
+              <a href="/q/{{ q.slug }}"
+                 class="nav__link nav__link--qa {% if section == 'qa' and slug == q.slug %}nav__link--active{% endif %}">
+                {{ q.title }}
+              </a>
+            </li>
+          {% endfor %}
+          </ul>
+        </div>
+      </nav>
+
+      <footer class="sidebar__footer">
+        Compiled by <code>compile.py</code><br>
+        Inspired by <a href="https://twitter.com/karpathy" target="_blank" rel="noopener">@karpathy</a>
+      </footer>
+    </aside>
+
+    <!-- ── Reading column ─────────────────────────────────────────────── -->
+    <main class="reader">
+      <article class="article">
+        {% if section == 'concepts' %}
+          <p class="article__kicker">Concept</p>
+        {% elif section == 'sources' %}
+          <p class="article__kicker">Source</p>
+        {% elif section == 'qa' %}
+          <p class="article__kicker">Q&amp;A</p>
+        {% endif %}
+        {{ content | safe }}
+      </article>
+    </main>
+
+    <!-- ── Q&A panel ──────────────────────────────────────────────────── -->
+    <aside class="ask">
+      <div class="ask__sticky">
+        <div class="ask__header">
+          <h2>Ask the wiki</h2>
+          <p>Your question is answered using the entire knowledge base. The answer is filed back into Q&amp;A — the wiki gets smarter every time you ask.</p>
+        </div>
+
+        <form id="ask-form" class="ask__form">
+          <textarea id="ask-input"
+                    name="question"
+                    rows="3"
+                    placeholder="e.g. How does chaos differ from randomness?"
+                    required></textarea>
+          <button type="submit" id="ask-submit">
+            <span class="ask__submit-label">Ask</span>
+            <span class="ask__submit-arrow">→</span>
+          </button>
+        </form>
+
+        <div id="ask-status" class="ask__status" hidden></div>
+
+        <div id="ask-answer" class="ask__answer" hidden>
+          <div class="ask__answer-meta">
+            <span class="ask__answer-tag">Just answered</span>
+            <a id="ask-permalink" href="#" class="ask__answer-link">open as note →</a>
+          </div>
+          <div id="ask-answer-body" class="ask__answer-body"></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

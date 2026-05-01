@@ -12,7 +12,10 @@ This particular instance is a knowledge base on **chaos theory and the Lorenz sy
 ```
 chaos-wiki/
 ├── compile.py                # raw/  →  vault/      (LLM-driven pipeline)
-├── ask.py                    # vault + question  →  answer (with --save to file it back)
+├── ask.py                    # CLI: vault + question  →  answer (--save files it back)
+├── serve.py                  # web frontend (Flask) + Q&A endpoint
+├── templates/                # one Jinja template (article.html)
+├── static/                   # style.css + app.js
 ├── raw/                      # source documents (markdown)
 │   ├── 01-lorenz-1963-paper.md
 │   ├── 02-butterfly-effect.md
@@ -21,24 +24,36 @@ chaos-wiki/
 │   ├── 05-sensitive-dependence.md
 │   ├── 06-bifurcations-routes-to-chaos.md
 │   └── 07-applications-of-chaos.md
-└── vault/                    # ★ the compiled knowledge base (open in Obsidian)
+└── vault/                    # ★ the compiled knowledge base
     ├── index.md
-    ├── concepts/             # 11 wiki articles, fully cross-linked
-    └── sources/              # one summary per raw source, with original preserved
-    └── qa/                   # answers from ask.py --save accumulate here
+    ├── concepts/             # ~12 wiki articles, fully cross-linked
+    ├── sources/              # one summary per raw source, with original preserved
+    └── qa/                   # answers from ask.py / serve.py accumulate here
 ```
 
 The `vault/` you see in this repo is **already compiled** — clone it, open the folder in Obsidian, and you have a working chaos-theory wiki. To regenerate it from `raw/`, run `compile.py` yourself with your own API key (see below).
 
 ## Quickstart — view the demo vault
 
-The fastest way to see what the tool produces:
+There are three ways to browse the wiki:
 
-1. Clone the repo
-2. Open `vault/` as a vault in [Obsidian](https://obsidian.md) (File → Open folder as vault)
-3. Open `index.md` and start clicking the `[[wiki links]]`
+### A. The web app (best demo)
 
-If you don't want to install Obsidian, just browse the markdown on GitHub — wiki links won't be clickable but the content reads fine.
+```bash
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=sk-ant-...
+python serve.py
+```
+
+Open **http://localhost:5001**. You get a three-column reading interface — sidebar nav, the article, and a live "Ask the wiki" panel that calls Claude over the entire vault and files answers back as new notes. Built with Flask, ~250 lines.
+
+### B. Obsidian
+
+Open `vault/` as a vault in [Obsidian](https://obsidian.md) (File → Open folder as vault). You get the graph view and Obsidian's full set of plugins. Note: filename-style wiki links work better in the web app.
+
+### C. GitHub itself
+
+Just browse `vault/index.md` on GitHub — the markdown renders, and most concept links work as relative file links. Not as nice as the web app, but it requires zero setup for someone visiting your repo.
 
 ## Quickstart — run the pipeline yourself
 
