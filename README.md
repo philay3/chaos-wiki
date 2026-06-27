@@ -1,43 +1,50 @@
-# chaos-wiki
+# LLM Wiki
 
-> An LLM-powered knowledge base, built in a day.
-> Drop sources in. Get an organized, linked, queryable wiki out.
+> Feed it the raw stuff you are reading on any topic. Get back a structured, cross-linked, queryable knowledge base.
 
-Inspired by [Andrej Karpathy's note on LLM knowledge bases](https://twitter.com/karpathy). The idea: you read scattered sources on a topic, you ask a hundred ChatGPT questions, and a month later you have nothing to show for it. A graveyard of bookmarks. This tool fixes that. You feed it the raw stuff you're reading, and an LLM compiles it into a structured Obsidian-ready wiki — summaries, concept articles, backlinks, an index. Then you ask it questions, and the answers get filed back into the wiki so it gets smarter every time you use it.
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Built with Claude](https://img.shields.io/badge/built%20with-Claude-d97757)
 
-This particular instance is a knowledge base on **chaos theory and the Lorenz system**.
+<!-- Drop a screenshot or short GIF of the web app here. It is the single biggest upgrade you can make to this README. -->
+<!-- ![LLM Wiki web app](docs/screenshot.png) -->
 
-## What's in the box
+You read a paper, skim three blog posts, watch a talk, star a repo, and ask an LLM a dozen questions in a throwaway chat. A week later you remember there was a good explanation of something somewhere, and you cannot find it. The knowledge lived in your head for an afternoon and then evaporated.
 
-```
-chaos-wiki/
-├── compile.py                # raw/  →  vault/      (LLM-driven pipeline)
-├── ask.py                    # CLI: vault + question  →  answer (--save files it back)
-├── serve.py                  # web frontend (Flask) + Q&A endpoint
-├── templates/                # one Jinja template (article.html)
-├── static/                   # style.css + app.js
-├── raw/                      # source documents (markdown)
-│   ├── 01-lorenz-1963-paper.md
-│   ├── 02-butterfly-effect.md
-│   ├── 03-lorenz-equations.md
-│   ├── 04-strange-attractors.md
-│   ├── 05-sensitive-dependence.md
-│   ├── 06-bifurcations-routes-to-chaos.md
-│   └── 07-applications-of-chaos.md
-└── vault/                    # ★ the compiled knowledge base
-    ├── index.md
-    ├── concepts/             # ~12 wiki articles, fully cross-linked
-    ├── sources/              # one summary per raw source, with original preserved
-    └── qa/                   # answers from ask.py / serve.py accumulate here
-```
+LLM Wiki turns that scattered reading into something durable. Drop your sources into a folder and the pipeline compiles them into an Obsidian-ready vault: one summary per source, a set of cross-linked concept articles, and an index that ties it together. Then you ask it questions, and each answer gets filed back into the vault as a new note, so the knowledge base gets deeper every time you use it.
 
-The `vault/` you see in this repo is **already compiled** — clone it, open the folder in Obsidian, and you have a working chaos-theory wiki. To regenerate it from `raw/`, run `compile.py` yourself with your own API key (see below).
+No vector database, no chunking, no RAG machinery. At the scale of a personal wiki (roughly 100 articles), a modern context window holds the entire thing at once. [Karpathy's note](https://twitter.com/karpathy) on building knowledge bases this way turned out to be right.
 
-## Quickstart — view the demo vault
+**This repo ships with a working demo:** a knowledge base on chaos theory and the Lorenz system, already compiled from 7 sources. Clone it, open `vault/` in Obsidian or start the web app, and you have a real wiki to explore before you ever point the tool at your own material.
 
-There are three ways to browse the wiki:
+## Contents
 
-### A. The web app (best demo)
+- [Features](#features)
+- [Quickstart](#quickstart)
+- [How it works](#how-it-works)
+- [Build a wiki on your own topic](#build-a-wiki-on-your-own-topic)
+- [Configuration](#configuration)
+- [Project layout](#project-layout)
+- [Roadmap](#roadmap)
+- [Credits](#credits)
+
+## Features
+
+- **Topic-agnostic.** The pipeline does not care what you feed it. Swap the contents of `raw/`, adjust a few prompt strings, and you have a wiki on anything.
+- **LLM as librarian.** It summarizes every source, decides which concepts deserve their own article, writes those articles, and links them together.
+- **Plain markdown vault.** Output is an Obsidian vault of portable `.md` files with `[[wiki links]]`. No proprietary format, no lock-in, readable in ten years.
+- **A wiki that grows.** Questions you ask are answered over the full vault and filed back as new notes, so the base compounds instead of resetting every session.
+- **Three ways to read it.** A Flask web app, Obsidian, or plain GitHub. Pick whichever fits.
+- **No RAG infrastructure.** The whole vault goes into context. There is nothing to index, embed, or maintain.
+
+## Quickstart
+
+### Prerequisites
+
+- Python 3.10 or newer
+- An Anthropic API key
+
+### Option A: the web app (best demo)
 
 ```bash
 pip install -r requirements.txt
@@ -45,19 +52,54 @@ export ANTHROPIC_API_KEY=sk-ant-...
 python serve.py
 ```
 
-Open **http://localhost:5001**. You get a three-column reading interface — sidebar nav, the article, and a live "Ask the wiki" panel that calls Claude over the entire vault and files answers back as new notes. Built with Flask, ~250 lines.
+Open http://localhost:5001. You get a three-column reading interface: sidebar navigation, the article, and a live panel that asks Claude over the entire vault and files each answer back as a new note. Flask, about 250 lines.
 
-### B. Obsidian
+### Option B: Obsidian
 
-Open `vault/` as a vault in [Obsidian](https://obsidian.md) (File → Open folder as vault). You get the graph view and Obsidian's full set of plugins. Note: filename-style wiki links work better in the web app.
+Open `vault/` as a vault in [Obsidian](https://obsidian.md) (File → Open folder as vault). You get the graph view and the full plugin ecosystem. Filename-style wiki links resolve more cleanly in the web app, but the vault works either way.
 
-### C. GitHub itself
+### Option C: GitHub
 
-Just browse `vault/index.md` on GitHub — the markdown renders, and most concept links work as relative file links. Not as nice as the web app, but it requires zero setup for someone visiting your repo.
+Browse `vault/index.md` right here. The markdown renders and most concept links work as relative file links. Zero setup for anyone visiting the repo.
 
-## Quickstart — run the pipeline yourself
+## How it works
 
-Build a vault from scratch with your own API key:
+`compile.py` runs a five-step pipeline from `raw/` to `vault/`.
+
+```mermaid
+flowchart TD
+    A["raw/ source documents"] --> B["Summarize each source"]
+    B --> C["vault/sources/"]
+    C --> D["Extract a concept list"]
+    D --> E["Write one article per concept"]
+    A -. "full sources as context" .-> E
+    E --> F["vault/concepts/"]
+    F --> G["Build the index"]
+    G --> H["vault/index.md"]
+```
+
+1. **Read** every `.md` file in `raw/`.
+2. **Summarize** each one with an LLM call, writing the result to `vault/sources/`.
+3. **Extract concepts** in a single call over all the summaries, which returns a list of 8 to 14 concept titles.
+4. **Write articles**, one call per concept, each given the full raw sources as context with instructions to cross-reference using `[[wiki link]]` syntax.
+5. **Build the index** so `vault/index.md` links everything together.
+
+Asking questions is just as simple. `ask.py` loads the entire vault into context, answers your question with inline `[[wiki links]]`, and optionally writes that answer back as a new note in `vault/qa/`.
+
+```bash
+python ask.py "What is the Lorenz attractor and why does it matter?"
+python ask.py "How is chaos different from randomness?" --save
+```
+
+The `--save` flag is what makes the wiki compound: every answer becomes part of the base the next question is answered against.
+
+## Build a wiki on your own topic
+
+The chaos theory vault is just the bundled example. Pointing the tool at your own material takes three steps.
+
+1. Replace the contents of `raw/` with your own markdown sources.
+2. Edit the prompt strings in `compile.py` (`SUMMARIZE_PROMPT`, `EXTRACT_CONCEPTS_PROMPT`, `WRITE_ARTICLE_PROMPT`) to name your topic instead of chaos theory and the Lorenz system.
+3. Regenerate the vault.
 
 ```bash
 git clone https://github.com/<you>/chaos-wiki.git
@@ -66,76 +108,56 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 export ANTHROPIC_API_KEY=sk-ant-...
-rm -rf vault/  # blow away the prebuilt one
+rm -rf vault/        # clear the prebuilt demo
 python compile.py
 ```
 
-You'll get the same shape of vault back, freshly generated. Expect ~1–2 minutes and a few cents of API spend for these 7 sources.
-
-Then ask it questions:
-
-```bash
-python ask.py "What is the Lorenz attractor and why does it matter?"
-python ask.py "How is chaos different from randomness?" --save
-```
-
-The `--save` flag files the answer into `vault/qa/`, so the wiki grows every time you use it.
-
-## How it works
-
-`compile.py` runs a five-step pipeline:
-
-1. **Read** every `.md` in `raw/`
-2. **Summarize** each one with an LLM call → `vault/sources/<name>.md`
-3. **Extract concepts** — one LLM call over all summaries returns a JSON list of 8–14 concept titles
-4. **Write articles** — one LLM call per concept, given the *full raw sources* as context, with instructions to use `[[wiki link]]` syntax for cross-references
-5. **Build the index** — `vault/index.md` links everything
-
-`ask.py` loads the entire vault into context, answers the question with inline `[[wiki links]]`, and (optionally) writes the answer back as a new note.
-
-That's it. No vector DB, no chunking, no fancy RAG. At ~100-article scale, modern LLM context windows are plenty — Karpathy's note on this turned out to be right.
-
-## What problem this solves
-
-Learning something deep generates a ton of fragmented artifacts that never consolidate. You read a paper, skim three blog posts, watch a talk, save a GitHub repo, ask Claude five questions in a throwaway chat. A week later you remember "there was a good explanation of X somewhere" and can't find it. The knowledge existed in your head briefly and then evaporated.
-
-Existing tools each solve a piece and miss the whole:
-- **Bookmarks** save sources but don't synthesize.
-- **Note-taking apps** require *you* to do the writing — a tax most people never pay.
-- **Chat tools** synthesize beautifully but forget tomorrow.
-
-This combines all three: LLM as the librarian, summarizer, and writer; markdown vault as the durable substrate; Obsidian as the viewer.
+For the 7 demo sources, expect a minute or two of runtime and a few cents of API spend. Then ask it questions with `ask.py` and watch `vault/qa/` fill up.
 
 ## Configuration
 
-Everything is flag-driven:
+Everything is flag-driven.
 
 ```bash
 python compile.py --raw-dir raw --vault-dir vault --model claude-sonnet-4-6
 python ask.py "..." --vault-dir vault --model claude-sonnet-4-6 --save
 ```
 
-Default model is `claude-sonnet-4-6`. Use `claude-opus-4-7` for higher quality (more expensive), `claude-haiku-4-5-20251001` for cheaper/faster runs.
+The default model is `claude-sonnet-4-6`. Swap in `claude-opus-4-8` for higher quality at higher cost, or `claude-haiku-4-5-20251001` for cheaper and faster runs.
 
-## Extending it to your own topic
+## Project layout
 
-1. Replace the contents of `raw/` with your own markdown sources.
-2. Tweak the prompts in `compile.py` — the strings `SUMMARIZE_PROMPT`, `EXTRACT_CONCEPTS_PROMPT`, `WRITE_ARTICLE_PROMPT` — to mention your topic instead of "chaos theory and the Lorenz system."
-3. Run `python compile.py`.
+```
+.
+├── compile.py            # raw/  ->  vault/   (the LLM pipeline)
+├── ask.py                # CLI: vault + question -> answer  (--save files it back)
+├── serve.py              # Flask web app + Q&A endpoint
+├── templates/            # article.html (Jinja)
+├── static/               # style.css + app.js
+├── raw/                  # source documents you feed in
+└── vault/                # the compiled knowledge base
+    ├── index.md
+    ├── concepts/         # cross-linked wiki articles
+    ├── sources/          # one summary per source, original preserved
+    └── qa/               # answers from ask.py and the web app accumulate here
+```
 
-That's literally it. The pipeline is topic-agnostic.
+The `vault/` in this repo is already compiled. Clone it and it works immediately. Delete it and run `compile.py` to regenerate from `raw/`.
 
 ## Roadmap
 
-Things we cut to ship in a day, but would build next:
+Things cut to ship the first version, in rough priority order:
 
-- **Web article ingestion** — paste a URL, fetch + clean + drop into `raw/`. The Obsidian Web Clipper is a workable manual stand-in for now.
-- **Image handling** — pull images out of source articles and reference them from the compiled articles.
-- **Vault linter** — find orphan notes, dead links, near-duplicate articles, and concepts that probably deserve their own page.
-- **Marp slide export** — generate a slide deck from a topic cluster.
-- **Web viewer** — a Flask app for the "live demo" experience instead of requiring Obsidian.
+- **Web article ingestion.** Paste a URL, fetch and clean it, drop it into `raw/`. The Obsidian Web Clipper is a workable manual stand-in for now.
+- **Image handling.** Pull images out of source articles and reference them from the compiled ones.
+- **Vault linter.** Find orphan notes, dead links, near-duplicate articles, and concepts that probably deserve their own page.
+- **Marp slide export.** Generate a slide deck from a cluster of related articles.
 
 ## Credits
 
 - Concept and architecture from [@karpathy](https://twitter.com/karpathy)'s thread on personal LLM knowledge bases.
-- Built in one Friday as a vibe-coding exercise.
+- The bundled vault is a knowledge base on chaos theory and the Lorenz system, built as a one-day vibe-coding exercise.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
